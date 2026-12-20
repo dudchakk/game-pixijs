@@ -1,0 +1,73 @@
+{
+  "frames" : {
+    "flowerIcon" : {
+      "frame" : {
+        "h" : 512,
+        "w" : 512,
+        "x" : 8,
+        "y" : 8
+      },
+      "rotated" : false,
+      "sourceSize" : {
+        "h" : 512,
+        "w" : 512
+      },
+      "spriteSourceSize" : {
+        "h" : 512,
+        "w" : 512,
+        "x" : 0,
+        "y" : 0
+      },
+      "trimmed" : false
+    },
+    "watercolorBouquet" : {
+      "frame" : {
+        "h" : 512,
+        "w" : 512,
+        "x" : 536,
+        "y" : 8
+      },
+      "rotated" : false,
+      "sourceSize" : {
+        "h" : 512,
+        "w" : 512
+      },
+      "spriteSourceSize" : {
+        "h" : 512,
+        "w" : 512,
+        "x" : 0,
+        "y" : 0
+      },
+      "trimmed" : false
+    },
+    "watercolorBouquetFlowers" : {
+      "frame" : {
+        "h" : 512,
+        "w" : 512,
+        "x" : 1064,
+        "y" : 8
+      },
+      "rotated" : false,
+      "sourceSize" : {
+        "h" : 512,
+        "w" : 512
+      },
+      "spriteSourceSize" : {
+        "h" : 512,
+        "w" : 512,
+        "x" : 0,
+        "y" : 0
+      },
+      "trimmed" : false
+    }
+  },
+  "meta" : {
+    "format" : "RGBA8888",
+    "image" : "flowers-atlas.png",
+    "scale" : "1",
+    "size" : {
+      "h" : 528,
+      "w" : 1584
+    }
+  }
+}
