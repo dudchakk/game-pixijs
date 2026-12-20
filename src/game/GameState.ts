@@ -3,7 +3,6 @@ import type { GameUI } from '../ui/GameUi';
 
 export type GamePhase = 'idle' | 'spinning' | 'result';
 
-/** The small surface state objects need from the game coordinator. */
 export interface GameStateContext {
   reels: ReelManager;
   ui: GameUI;

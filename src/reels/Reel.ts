@@ -1,5 +1,4 @@
 import { Container, Graphics } from 'pixi.js';
-import { type SymbolData } from '../assets/assets';
 import { randomSymbol, Symbol } from './Symbol';
 
 const TILE_WIDTH = 96;
@@ -12,7 +11,6 @@ export class Reel extends Container {
 	readonly widthInPixels = TILE_WIDTH + PADDING * 2;
 	readonly heightInPixels = TILE_HEIGHT * 3 + TILE_GAP * 2 + PADDING * 2;
 	private readonly tiles: Symbol[] = [];
-	private symbols: SymbolData[] = [];
 	private spinDuration = 0;
 	private elapsed = 0;
 	private rollTime = 0;
@@ -25,9 +23,8 @@ export class Reel extends Container {
 			.fill({ color: 0x172554, alpha: 0.96 });
 		this.addChild(frame);
 
-		this.symbols = [randomSymbol(), randomSymbol(), randomSymbol()];
 		for (let row = 0; row < 3; row += 1) {
-			const tile = new Symbol(this.symbols[row]!, TILE_WIDTH, TILE_HEIGHT);
+			const tile = new Symbol(randomSymbol(), TILE_WIDTH, TILE_HEIGHT);
 			tile.position.set(PADDING, PADDING + row * (TILE_HEIGHT + TILE_GAP));
 			this.tiles.push(tile);
 			this.addChild(tile);
@@ -38,8 +35,8 @@ export class Reel extends Container {
 		return this.spinning;
 	}
 
-	// get middleSymbol(): SymbolData {
-	// 	return this.symbols[1]!;
+	// get middleSymbol(): string {
+	// 	return this.tiles[1]!.symbolData;
 	// }
 
 	startSpin(duration: number): void {
@@ -56,16 +53,12 @@ export class Reel extends Container {
 		this.rollTime += deltaSeconds;
 		while (this.rollTime >= ROLL_INTERVAL) {
 			this.rollTime -= ROLL_INTERVAL;
-            const firstSymbol = this.symbols.shift()!;
-            const newSymbols = [...this.symbols, firstSymbol];
-			this.setSymbols(newSymbols);
+			this.rotateSymbols();
 		}
 
 		if (this.elapsed >= this.spinDuration) {
 			this.spinning = false;
-			const firstSymbol = this.symbols.shift()!;
-            const newSymbols = [...this.symbols, firstSymbol];
-			this.setSymbols(newSymbols);
+			this.rotateSymbols();
 		}
 	}
 
@@ -73,8 +66,14 @@ export class Reel extends Container {
 		this.position.set(x, y);
 	}
 
-	private setSymbols(symbols: SymbolData[]): void {
-		this.symbols = symbols;
-		this.tiles.forEach((tile, index) => tile.create(symbols[index]!, TILE_WIDTH, TILE_HEIGHT));
+	private rotateSymbols(): void {
+		const [top, middle, bottom] = this.tiles;
+		const topSymbol = top!.symbolData;
+		const middleSymbol = middle!.symbolData;
+		const bottomSymbol = bottom!.symbolData;
+
+		top!.setSymbol(middleSymbol, TILE_WIDTH, TILE_HEIGHT);
+		middle!.setSymbol(bottomSymbol, TILE_WIDTH, TILE_HEIGHT);
+		bottom!.setSymbol(topSymbol, TILE_WIDTH, TILE_HEIGHT);
 	}
 }
